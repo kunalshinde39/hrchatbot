@@ -1,0 +1,32 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR Chatbot</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        #chatbox { width: 400px; height: 300px; border: 1px solid #ccc; overflow-y: auto; padding: 10px; }
+        #input { width: 300px; }
+    </style>
+</head>
+<body>
+    <h2>HR FAQ Chatbot</h2>
+    <div id="chatbox"></div>
+    <input type="text" id="input" placeholder="Ask a question..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        async function sendMessage() {
+            const message = document.getElementById('input').value;
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+            });
+            const data = await response.json();
+            document.getElementById('chatbox').innerHTML += `<p><b>Me:</b> ${message}</p><p><b>HR:</b> ${data.response}</p>`;
+            document.getElementById('input').value = '';
+        }
+    </script>
+</body>
+</html>

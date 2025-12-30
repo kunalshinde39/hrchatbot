@@ -1,0 +1,6 @@
+@HRChatBot_HostAddress = http://localhost:5101
+
+GET {{HRChatBot_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
